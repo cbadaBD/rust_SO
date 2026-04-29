@@ -1,0 +1,20 @@
+# Build artifacts
+/target/
+
+# Rust generated files
+**/*.rs.bk
+
+# Editor & IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated
+.DS_Store
+Thumbs.db
+
+# Bootimage output (optional: remove if you want to track .img files)
+*.img
+*.iso
