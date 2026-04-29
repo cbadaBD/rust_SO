@@ -27,29 +27,68 @@ rust_so/
 ├── x86_64-blog_os.json  # Especificación de arquitectura bare-metal
 ├── rust-toolchain.toml  # Fija la versión Nightly del compilador
 ├── Cargo.toml           # Dependencias del proyecto
+├── Cargo.lock           # Versiones exactas de dependencias (reproducibilidad)
+├── setup.sh             # Script de instalación automática de requisitos
 └── DOCUMENTACION_SO.md  # Documentación detallada de cada módulo
 ```
 
-## 🚀 Requisitos
-
-| Herramienta | Instalación |
-|---|---|
-| Rust Nightly | Se aplica automáticamente vía `rust-toolchain.toml` |
-| `llvm-tools-preview` | `rustup component add llvm-tools-preview` |
-| `bootimage` | `cargo install bootimage` |
-| QEMU (x86_64) | `sudo apt install qemu-system-x86` |
-
-## ▶️ Ejecución
+## 🚀 Inicio Rápido (Setup automático)
 
 ```bash
-# Compilar y arrancar en QEMU
-cargo run
+git clone https://github.com/TU_USUARIO/rust_so.git
+cd rust_so
+chmod +x setup.sh
+./setup.sh       # Instala QEMU, Rust Nightly, llvm-tools y bootimage
+cargo run        # Compila y arranca el OS en QEMU
+```
 
-# Solo compilar
-cargo build
+> El script `setup.sh` detecta automáticamente tu distribución (Ubuntu, Debian, Arch, Fedora, etc.)
 
-# Ejecutar tests
-cargo test
+## 🔧 Setup Manual (alternativa)
+
+Si prefieres instalar los requisitos uno por uno:
+
+### 1. Instalar QEMU
+
+```bash
+# Ubuntu / Debian
+sudo apt install qemu-system-x86
+
+# Arch Linux
+sudo pacman -S qemu-system-x86
+
+# Fedora
+sudo dnf install qemu-system-x86
+```
+
+### 2. Instalar Rust con rustup
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+source "$HOME/.cargo/env"
+```
+
+### 3. Instalar la toolchain del proyecto
+
+El archivo `rust-toolchain.toml` fija la versión `nightly-2024-07-01` y descarga
+automáticamente los componentes `rust-src` y `llvm-tools-preview`:
+
+```bash
+rustup show   # Lee rust-toolchain.toml e instala lo necesario
+```
+
+### 4. Instalar bootimage
+
+```bash
+cargo install bootimage
+```
+
+## ▶️ Comandos
+
+```bash
+cargo run     # Compilar y arrancar en QEMU
+cargo build   # Solo compilar
+cargo test    # Ejecutar tests
 ```
 
 ## 🧠 Conceptos Aplicados
