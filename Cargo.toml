@@ -1,18 +1,19 @@
-[package]
-name = "rust_so"
-version = "0.1.0"
-edition = "2021"
+[package]                                               # Seccion de metadatos del paquete
+name = "rust_so"                                        # Nombre del sistema operativo (paquete)
+version = "0.1.0"                                       # Version actual del proyecto
+edition = "2021"                                        # Edicion de Rust utilizada (2021)
 
-[dependencies]
-bootloader = "0.9.23"
-volatile = "0.2.6"
-spin = "0.5.2"
-x86_64 = "=0.14.12"
-uart_16550 = "0.2.0"
-pic8259 = "0.10.1"
-pc-keyboard = "0.5.0"
-lazy_static = { version = "1.0", features = ["spin_no_std"] }
+[dependencies]                                          # Seccion de dependencias externas
+bootloader = { version = "0.9.23", features = ["map_physical_memory"] } # Dependencia del bootloader con mapeo de memoria
+volatile = "0.2.6"                                      # Acceso a memoria volatil (ej. buffer VGA) de forma segura
+spin = "0.5.2"                                          # Spinlocks para sincronizacion concurrente sin lib std
+x86_64 = "=0.14.12"                                     # Soporte para la arquitectura x86_64 (registros, paginacion)
+uart_16550 = "0.2.0"                                    # Soporte para puerto serie (UART)
+pic8259 = "0.10.1"                                      # Controlador programable de interrupciones (PIC 8259)
+pc-keyboard = "0.5.0"                                   # Decodificacion de teclado estandar PS/2
+lazy_static = { version = "1.0", features = ["spin_no_std"] } # Inicializacion de estaticos en tiempo de ejecucion sin std
+linked_list_allocator = "0.9.0"                         # Asignador de memoria (heap) basado en listas enlazadas
 
-[package.metadata.bootimage]
-test-args = ["-device", "isa-debug-exit,iobase=0xf4,iosize=0x04", "-serial", "stdio", "-display", "none"]
-test-success-exit-code = 33
+[package.metadata.bootimage]                            # Configuracion especifica para la herramienta bootimage
+test-args = ["-device", "isa-debug-exit,iobase=0xf4,iosize=0x04", "-serial", "stdio", "-display", "none"] # Argumentos de ejecucion de pruebas QEMU
+test-success-exit-code = 33                             # Codigo de salida de QEMU que indicara que las pruebas pasaron
